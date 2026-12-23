@@ -38,8 +38,8 @@ public class MainActivity extends Activity {
     getWindow().setStatusBarColor(ink); getWindow().setNavigationBarColor(ink);
     load();
     saved.addAll(getPreferences(0).getStringSet("saved",new HashSet<String>()));
-    Set<String> h=getPreferences(0).getStringSet("history",new HashSet<String>());
-    history.addAll(h);
+    String h=getPreferences(0).getString("history","");
+    if(!h.isEmpty()) history.addAll(Arrays.asList(h.split("\\\\|")));
     dark=getPreferences(0).getBoolean("dark",false);
     fontSize=getPreferences(0).getInt("font",23);
     home();
@@ -157,7 +157,7 @@ public class MainActivity extends Activity {
     current=p;
     if(!history.contains(p.id)) history.add(0,p.id); else {history.remove(p.id);history.add(0,p.id);}
     while(history.size()>30)history.remove(history.size()-1);
-    getPreferences(0).edit().putStringSet("history",new HashSet<>(history)).apply();
+    getPreferences(0).edit().putString("history",android.text.TextUtils.join("|",history)).apply();
     base(p.title,p.book+"  •  "+p.lang);
     TextView verse=label(p.text,fontSize,fg()); verse.setGravity(Gravity.CENTER); verse.setTextDirection(View.TEXT_DIRECTION_RTL);
     verse.setLineSpacing(14,1.25f); verse.setPadding(8,22,8,22);
