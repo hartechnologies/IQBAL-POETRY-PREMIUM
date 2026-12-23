@@ -1,27 +1,31 @@
 # IQBAL'S POETRY PREMIUM BY H.A.R. Technologies
 
-An offline-first Android reader for selected Urdu and Persian poetry by Allama Muhammad Iqbal.
+An offline-first Android reader for Allama Muhammad Iqbal's Urdu and Persian poetry.
 
-## Implemented app features
-- Offline poetry catalogue with title, collection and language search
-- Urdu/Persian language and collection filters based on available entries
+## App features
+- Offline catalogue of original Urdu and Persian verse
+- Search poem titles and poem text
+- Filter by language and collection
 - Dedicated reading screen with adjustable text size
 - Local favourites and recent reading history
 - Light/dark appearance toggle
-- Native share action
-- No audio and no network permission
+- Share a selected poem using Android's share sheet
 - H.A.R. branded launcher icon
+- No audio and no network permission
 
-## Poetry library status
-The current bundled JSON is a **curated starter selection**, not the complete Kulliyat. The International Iqbal Society catalogues the major Urdu and Persian collections, including Bang-i-Dara, Bal-i-Jibril, Zarb-i-Kalim, Armaghan-i-Hijaz, Asrar-i-Khudi, Rumuz-i-Bekhudi, Payam-i-Mashriq, Zabur-i-Ajam, Javid Nama, Pas Che Bayad Kard/Musafir and Persian Armaghan-i-Hijaz.
+## Poetry catalogue and sources
+The Android build imports original Urdu/Persian verse from the 11 collection folders in the public Iqbal Demystified dataset. Its README identifies Iqbal Academy Pakistan as the major source of the data and the International Iqbal Society as a supporting project partner:
+https://github.com/AzeemGhumman/iqbal-demystified-dataset
 
-The full text library must be transcribed and checked against a chosen scholarly edition before this app can honestly be called a complete collection. Each bundled poem should retain its book/edition/source metadata. Do not add unverified or wrongly attributed verses.
+Only poem headings and original Urdu/Persian verse are imported. English translations, commentary, explanatory notes, audio links and community content are deliberately excluded. The source dataset has 1,440 poem YAML records; the build script checks the generated catalogue and fails rather than packaging an unexpectedly small partial import.
+
+Iqbal Academy Pakistan's Iqbal Cyber Library terms state that the Works of Iqbal are free from copyright with effect from 1 January 1989, while IAP publications and editorial material have separate restrictions:
+https://www.iqbalcyberlibrary.net/en/termofuse.php
+
+The catalogue importer is at `tools/import_iqbal_dataset.py`. GitHub Actions checks out the source dataset, generates the bundled JSON asset, then builds the offline APK. The app does not fetch poetry from the internet at runtime.
 
 ## Build
-Push to GitHub. The **Build Android APK** workflow runs Gradle and uploads the debug APK as an Actions artifact.
+Push to `main` or manually run **Build Android APK** from GitHub Actions. The workflow uploads `app-debug.apk` as the `Iqbals-Poetry-Premium-debug-apk` artifact.
 
-## Reference catalog
-- International Iqbal Society, Poetical Works: https://www.iqbal.com.pk/poetical-works.html
-- International Iqbal Society, Kulliyat-e-Iqbal Urdu: https://www.iqbal.com.pk/poetical-works/kuliyat-e-iqbal-urdu.html
-
-The app is offline; these links are editorial references, not app runtime dependencies.
+## Important editorial note
+The app presents the original verse as a reading catalogue. It does not include modern English translations or copyrighted editorial commentary. Textual accuracy should be reviewed against authoritative editions before a public release.
