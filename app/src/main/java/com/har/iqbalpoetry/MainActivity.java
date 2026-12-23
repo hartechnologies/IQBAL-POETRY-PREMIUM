@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
     load();
     saved.addAll(getPreferences(0).getStringSet("saved",new HashSet<String>()));
     String h=getPreferences(0).getString("history","");
-    if(!h.isEmpty()) history.addAll(Arrays.asList(h.split("\\\\|")));
+    if(!h.isEmpty()) history.addAll(Arrays.asList(h.split("\\|")));
     dark=getPreferences(0).getBoolean("dark",false);
     fontSize=getPreferences(0).getInt("font",23);
     home();
