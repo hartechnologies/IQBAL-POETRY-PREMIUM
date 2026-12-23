@@ -10,6 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch public-domain Iqbal verse source
+        uses: actions/checkout@v4
+        with:
+          repository: AzeemGhumman/iqbal-demystified-dataset
+          ref: master
+          path: iqbal-source
+      - name: Prepare offline Urdu and Persian catalogue
+        run: |
+          python3 -m pip install --user PyYAML
+          python3 tools/import_iqbal_dataset.py iqbal-source
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
