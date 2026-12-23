@@ -1,18 +1,27 @@
 # IQBAL'S POETRY PREMIUM BY H.A.R. Technologies
 
-An offline-first Android poetry reader for Allama Muhammad Iqbal's Urdu and Persian works.
+An offline-first Android reader for selected Urdu and Persian poetry by Allama Muhammad Iqbal.
 
-## Features
-- Urdu and Persian catalogue organized by collection
-- Search poems and collection titles
-- Local bookmarks and favourites
-- Adjustable reading size and light/dark theme
+## Implemented app features
+- Offline poetry catalogue with title, collection and language search
+- Urdu/Persian language and collection filters based on available entries
+- Dedicated reading screen with adjustable text size
+- Local favourites and recent reading history
+- Light/dark appearance toggle
+- Native share action
 - No audio and no network permission
+- H.A.R. branded launcher icon
+
+## Poetry library status
+The current bundled JSON is a **curated starter selection**, not the complete Kulliyat. The International Iqbal Society catalogues the major Urdu and Persian collections, including Bang-i-Dara, Bal-i-Jibril, Zarb-i-Kalim, Armaghan-i-Hijaz, Asrar-i-Khudi, Rumuz-i-Bekhudi, Payam-i-Mashriq, Zabur-i-Ajam, Javid Nama, Pas Che Bayad Kard/Musafir and Persian Armaghan-i-Hijaz.
+
+The full text library must be transcribed and checked against a chosen scholarly edition before this app can honestly be called a complete collection. Each bundled poem should retain its book/edition/source metadata. Do not add unverified or wrongly attributed verses.
 
 ## Build
-Push to GitHub. The **Build Android APK** workflow builds a debug APK and uploads it as a downloadable Actions artifact.
+Push to GitHub. The **Build Android APK** workflow runs Gradle and uploads the debug APK as an Actions artifact.
 
-The included catalogue is a starter dataset, not a complete transcription of all Iqbal poetry. Expand `app/src/main/assets/poems.json` with verified public-domain texts and record each edition/source before describing the app as a complete collection.
+## Reference catalog
+- International Iqbal Society, Poetical Works: https://www.iqbal.com.pk/poetical-works.html
+- International Iqbal Society, Kulliyat-e-Iqbal Urdu: https://www.iqbal.com.pk/poetical-works/kuliyat-e-iqbal-urdu.html
 
-## Textual accuracy
-Iqbal's works are generally treated as public domain in Pakistan, but individual editions, annotations, translations and typesetting may have separate rights. Verify each source and preserve original wording and attribution.
+The app is offline; these links are editorial references, not app runtime dependencies.
