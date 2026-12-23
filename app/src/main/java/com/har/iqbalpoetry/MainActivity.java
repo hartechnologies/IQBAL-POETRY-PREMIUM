@@ -23,14 +23,16 @@ public class MainActivity extends Activity {
   boolean dark = false, savedOnly = false;
   String selectedBook = "All collections", selectedLang = "All";
   int fontSize = 23;
+  int visibleLimit = 60;
   Poem current;
   final int ink=Color.rgb(24,43,36), gold=Color.rgb(190,151,76);
   final String PREF="iqbal_premium";
   static class Poem {
-    String id,title,book,lang,text;
+    String id,title,book,lang,text,searchable;
     Poem(JSONObject o)throws Exception {
       id=o.getString("id"); title=o.getString("title");
       book=o.getString("book"); lang=o.getString("lang"); text=o.getString("text");
+      searchable=(title+" "+book+" "+lang+" "+text).toLowerCase(Locale.ROOT);
     }
   }
   public void onCreate(Bundle b) {
@@ -80,7 +82,7 @@ public class MainActivity extends Activity {
     TextView st=label(subtitle,12,gold); root.addView(st);
   }
   void home() {
-    current=null; savedOnly=false; selectedBook="All collections"; selectedLang="All";
+    visibleLimit=60; current=null; savedOnly=false; selectedBook="All collections"; selectedLang="All";
     base("اقبال کی شاعری","IQBAL'S POETRY PREMIUM  |  BY H.A.R. TECHNOLOGIES");
     TextView intro=label("اردو اور فارسی ادب کا انتخاب",17,fg()); intro.setGravity(Gravity.CENTER); intro.setPadding(0,14,0,12); root.addView(intro);
     search=new EditText(this); search.setSingleLine(true); search.setTextColor(fg()); search.setHintTextColor(gold);
@@ -106,16 +108,16 @@ public class MainActivity extends Activity {
     render("");
     search.addTextChangedListener(new TextWatcher(){
       public void beforeTextChanged(CharSequence s,int a,int c,int f){}
-      public void onTextChanged(CharSequence s,int a,int before,int count){render(s.toString());}
+      public void onTextChanged(CharSequence s,int a,int before,int count){visibleLimit=60;render(s.toString());}
       public void afterTextChanged(Editable e){}
     });
     books.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
       public void onNothingSelected(android.widget.AdapterView<?> p){}
-      public void onItemSelected(android.widget.AdapterView<?> p,View v,int pos,long id){selectedBook=bookNames.get(pos);render(search.getText().toString());}
+      public void onItemSelected(android.widget.AdapterView<?> p,View v,int pos,long id){selectedBook=bookNames.get(pos);visibleLimit=60;render(search.getText().toString());}
     });
     langs.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
       public void onNothingSelected(android.widget.AdapterView<?> p){}
-      public void onItemSelected(android.widget.AdapterView<?> p,View v,int pos,long id){selectedLang=languageNames[pos];render(search.getText().toString());}
+      public void onItemSelected(android.widget.AdapterView<?> p,View v,int pos,long id){selectedLang=languageNames[pos];visibleLimit=60;render(search.getText().toString());}
     });
     all.setOnClickListener(v->{savedOnly=false;render(search.getText().toString());});
     fav.setOnClickListener(v->{savedOnly=true;render(search.getText().toString());});
@@ -124,12 +126,19 @@ public class MainActivity extends Activity {
   void render(String query) {
     if(list==null)return; list.removeAllViews(); String q=query.toLowerCase(Locale.ROOT); int count=0;
     for(Poem p:poems) {
-      boolean match=(p.title+" "+p.book+" "+p.lang+" "+p.text).toLowerCase(Locale.ROOT).contains(q);
+      boolean match=p.searchable.contains(q);
       if(match && (selectedBook.equals("All collections")||selectedBook.equals(p.book))
         && (selectedLang.equals("All")||selectedLang.equals(p.lang))
-        && (!savedOnly||saved.contains(p.id))) {card(p);count++;}
+        && (!savedOnly||saved.contains(p.id))) {
+        count++; if(count<=visibleLimit) card(p);
+      }
     }
     if(count==0) list.addView(label(savedOnly?"No favourites saved yet.":"No matching poetry found.",15,fg()));
+    else if(count>visibleLimit) {
+      Button more=button("LOAD MORE  ("+(count-visibleLimit)+" REMAINING)");
+      more.setOnClickListener(v->{visibleLimit+=60;render(search==null?"":search.getText().toString());});
+      LinearLayout.LayoutParams moreLp=new LinearLayout.LayoutParams(-1,48); moreLp.setMargins(0,4,0,12); list.addView(more,moreLp);
+    }
   }
   void card(Poem p) {
     LinearLayout c=new LinearLayout(this); c.setOrientation(1); c.setPadding(15,13,15,13); c.setBackground(shape(panel(),18));
