@@ -51,8 +51,8 @@ def main():
                 lines = localized(sher.get("sherContent", []))
                 if lines:
                     # Source uses a pipe to separate the two lines of a couplet.
-                    couplets.append(lines.replace(" | ", "\\n").strip())
-            body = "\\n".join(couplets).strip()
+                    couplets.append(lines.replace(" | ", "\n").strip())
+            body = "\n".join(couplets).strip()
             if not body:
                 continue
             rows.append({
@@ -71,7 +71,7 @@ def main():
     if len(ids) != len(set(ids)):
         raise SystemExit("Duplicate poem IDs found; refusing to package catalogue.")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(rows)} poems ({sum(x['lang']=='Urdu' for x in rows)} Urdu, {sum(x['lang']=='Persian' for x in rows)} Persian).")
 
 if __name__ == "__main__":
